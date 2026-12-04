@@ -6,12 +6,14 @@ import { UserModule } from './user/user.module';
 import { PostModule } from './post/post.module';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { UploadModule } from './upload/upload.module';
 
 @Module({
   imports: [
     AuthModule,
     UserModule,
     PostModule,
+    UploadModule,
     ConfigModule.forRoot({
       isGlobal: true, // Torna o módulo disponível globalmente na aplicação{como o arquivo .env}
     }),
