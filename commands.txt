@@ -8,12 +8,16 @@ nest new nest-for-next
 # comando para criar o arquivo na estrutura de pastas
 # precisa esta na pasta /src
 nest g module auth
-nest g controller auth
-nest g service auth
+nest g controller auth --no-spec
+nest g service auth --no-spec
 ou
 npx nest g mo users
-npx nest g co user
-npx nest g s user
+npx nest g co user --no-spec
+npx nest g s user --no-spec
+
+npx nest g mo upload
+npx nest g co upload --no-spec
+npx nest g s upload --no-spec
 
 # criando classes
 npx nest g cl user/entities/user.entity --flat --no-spec
@@ -31,6 +35,9 @@ npm i bcryptjs
 npm i @nestjs/jwt
 npm i @nestjs/passport passport passport-jwt
 npm i -D @types/passport-jwt
+npm i -D @types/multer
+npm i file-type
+npm i @nestjs/serve-static
 
 # migração com typeORM
 npm run migration:create --name=nome

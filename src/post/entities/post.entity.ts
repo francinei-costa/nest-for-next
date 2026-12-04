@@ -36,7 +36,7 @@ export class Post {
 
   @UpdateDateColumn()
   updatedAt!: Date;
-
+  // Many to One <- authorId ,- FK para User
   @ManyToOne(() => User, { onDelete: 'CASCADE' })
   author!: User;
 }
