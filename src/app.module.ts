@@ -1,12 +1,13 @@
 import { Module } from '@nestjs/common';
-import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
-import { AppController } from './app.controller';
 import { UserModule } from './user/user.module';
 import { PostModule } from './post/post.module';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UploadModule } from './upload/upload.module';
+//import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
+import { APP_FILTER } from '@nestjs/core';
+import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 
 @Module({
   imports: [
@@ -17,6 +18,15 @@ import { UploadModule } from './upload/upload.module';
     ConfigModule.forRoot({
       isGlobal: true, // Torna o módulo disponível globalmente na aplicação{como o arquivo .env}
     }),
+    // ThrottlerModule.forRoot({
+    //   throttlers: [
+    //     {
+    //       ttl: 10000,
+    //       limit: 10,
+    //       blockDuration: 5000,
+    //     },
+    //   ],
+    // }),
     TypeOrmModule.forRoot({
       type: 'postgres',
       //conexão com o banco de dados na nuvem
@@ -31,7 +41,16 @@ import { UploadModule } from './upload/upload.module';
       autoLoadEntities: false,
     }),
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [],
+  providers: [
+    {
+      provide: APP_FILTER,
+      useClass: AllExceptionsFilter,
+    },
+    // {
+    //   provide: APP_GUARD,
+    //   useClass: ThrottlerGuard,
+    // },
+  ],
 })
 export class AppModule {}
