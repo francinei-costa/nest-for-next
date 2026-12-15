@@ -39,6 +39,7 @@ npm i -D @types/multer
 npm i file-type
 npm i @nestjs/serve-static
 npm i helmet
+npm i @nestjs/throttler
 
 # migração com typeORM
 npm run migration:create --name=nome
